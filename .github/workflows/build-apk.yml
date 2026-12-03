@@ -1,0 +1,45 @@
+name: Build Test APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Unpack source
+        run: unzip -o PeopleFrameCutter_Test_Source.zip
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.6.0"
+
+      - name: Install Android components
+        run: sdkmanager "platforms;android-37" "build-tools;36.0.0"
+
+      - name: Build APK
+        working-directory: PeopleFrameCutter
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PeopleFrameCutter-Test-APK
+          path: PeopleFrameCutter/app/build/outputs/apk/debug/app-debug.apk

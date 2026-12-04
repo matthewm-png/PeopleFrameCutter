@@ -15,7 +15,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unpack source
-        run: unzip -o PeopleFrameCutter_V3_9_Lab_History_Hidden_Source.zip
+        run: unzip -o PeopleFrameCutter_V3_10_Lab_Compact_UI_Source.zip
 
       - name: Set up Java
         uses: actions/setup-java@v5
